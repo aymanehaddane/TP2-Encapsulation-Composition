@@ -1,36 +1,38 @@
 class CompteBancaire:
-    def __init__(self, titulaire, solde_initial=0):
+    def __init__(self, titulaire, solde=0):
         self._titulaire = titulaire
-        self.__solde = solde_initial
-
-    def deposer(self, montant):
-        if montant > 0:
-            self.__solde += montant
-        else:
-            print("Montant invalide.")
-
-    def retirer(self, montant):
-        if 0 < montant <= self.__solde:
-            self.__solde -= montant
-        else:
-            print("Fonds insuffisants ou montant invalide.")
+        self.__solde = solde
 
     @property
     def solde(self):
         return self.__solde
 
+    def deposer(self, montant):
+        if montant <= 0:
+            print("Erreur : montant invalide")
+            return
+        self.__solde += montant
+        print(f"Dépôt de {montant} € effectué")
+
+    def retirer(self, montant):
+        if montant <= 0 or montant > self.__solde:
+            print("Erreur : retrait impossible")
+            return
+        self.__solde -= montant
+        print(f"Retrait de {montant} € effectué")
+
     def __str__(self):
-        return f"Titulaire : {self._titulaire}, Solde : {self.solde} €"
+        return f"Titulaire : {self._titulaire}, Solde : {self.__solde} €"
 
 
-if __name__ == "__main__":
-    compte = CompteBancaire("Ali", 1000)
-    compte.deposer(200)
-    compte.retirer(150)
-    print(compte)
-    print("Solde accessible (lecture) :", compte.solde)
+compte = CompteBancaire("Sara", 500)
+compte.deposer(300)
+compte.retirer(100)
+compte.retirer(2000)
+print(compte)
+print("Solde :", compte.solde)
 
-    try:
-        compte.solde = 500
-    except AttributeError as e:
-        print(e)
+try:
+    compte.solde = 1000
+except AttributeError:
+    print("Impossible de modifier le solde directement")

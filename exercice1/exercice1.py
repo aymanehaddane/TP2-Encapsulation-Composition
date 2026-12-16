@@ -35,4 +35,4 @@ print("Solde :", compte.solde)
 try:
     compte.solde = 1000
 except AttributeError:
-    print("Impossible de modifier le solde directement")
+    print("Impossiblee de modifier le solde directement")
